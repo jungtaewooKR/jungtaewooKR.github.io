@@ -1,11 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>My Personal Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Personal website of a physics undergraduate at POSTECH, featuring an academic CV and project essays.">
+<title>Portfolio · Physics & Exploration</title>
+<style> 
+:root{
+  color-scheme:dark;--bg:#191b1d;--ink:#e4e2dc;--muted:#a3a6a5;--heading:#f2efe7;
+  --accent:#b6c7b9;--line:#353938;--soft:#222627;
+  --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);font:16px/1.8 var(--sans);color:var(--ink)}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-color:#75877b}
+a:hover{color:var(--heading);text-decoration-color:currentColor}
+button,a{touch-action:manipulation}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.wrap{max-width:850px;padding:0 32px;margin:auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap{min-height:77px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{font:400 19px/1.4 var(--serif);color:var(--heading);text-decoration:none;letter-spacing:.01em}
+nav{display:flex;gap:26px;align-items:center}
+nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:25px 0 23px;border-bottom:1px solid transparent}
+nav a.active{color:var(--heading);border-bottom-color:var(--accent)}
+main{min-height:72vh}
+.page{display:none;padding:64px 0 76px}
+.page.active{display:block}
+h1,h2,h3{font-family:var(--serif);line-height:1.25;color:var(--heading);font-weight:400;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(38px,5.5vw,54px)}
+h2{font-size:29px}
+h3{font-size:23px}
+p{margin:0 0 16px}
+.eyebrow{font-size:13px;color:var(--muted);margin:0 0 12px}
+.lede{font-size:18px;color:var(--muted);max-width:690px;line-height:1.8}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:48px;align-items:start;padding:4px 0 39px}
+.hero h1{margin-bottom:7px}
+.role{font-size:16px;color:var(--muted);margin-bottom:26px}
+.hero-copy>p:not(.eyebrow):not(.role){max-width:610px}
+.profile{height:155px;border:1px solid var(--line);background:var(--soft);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--muted);margin-top:10px}
+.profile .photo-mark{font:32px var(--serif);color:var(--accent)}
+.profile p{font-size:12px;margin:0}
+.action-row{display:flex;gap:23px;align-items:center;flex-wrap:wrap;margin-top:20px;font-size:15px}
+.button{display:inline-block;background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;font-size:15px;text-underline-offset:4px}
+.button:hover{color:var(--heading)}
+.section{border-top:1px solid var(--line);padding:25px 0 28px}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:8px}
+.section-heading>a{font-size:14px}
+.interests{margin:13px 0 0;color:var(--muted);font-size:15.5px;line-height:1.9}
+.interest:not(:last-child)::after{content:" · ";color:#696e6c;white-space:pre}
+.projects{display:block}
+.project-card{display:block;text-decoration:none;color:var(--ink);padding:20px 0;border-bottom:1px solid var(--line)}
+.project-card:last-child{border-bottom:0}
+.project-card:hover{color:var(--ink)}
+.project-card:hover h3{color:var(--accent);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.project-card .project-art{display:none}
+.card-body{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 25px}
+.card-body h3{grid-column:1;grid-row:1;line-height:1.35}
+.card-body .meta{grid-column:2;grid-row:1 / span 2;text-align:right;font-size:12px;line-height:1.7;padding-top:4px}
+.card-body p{grid-column:1;grid-row:2;color:var(--muted);font-size:14.5px;line-height:1.7;margin:0}
+.read{display:none}
+.meta{font-size:13px;color:var(--muted)}
+.page-intro{max-width:700px;margin-bottom:30px}
+.page-intro h1{margin-bottom:15px}
+.page-intro p{color:var(--muted)}
+#projects .projects{border-top:1px solid var(--line)}
+.cv-header{display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+.cv-header .button{flex:none}
+.cv-grid{display:grid;grid-template-columns:158px minmax(0,1fr);gap:32px}
+.cv-aside{position:sticky;top:24px;align-self:start;display:grid;gap:12px;border-left:1px solid var(--line);padding-left:15px}
+.cv-aside a{color:var(--muted);font-size:13px;text-decoration:none}
+.cv-aside a:hover{color:var(--accent)}
+.cv-section{border-top:1px solid var(--line);padding:23px 0 30px;scroll-margin-top:25px}
+.cv-section h2{font-size:26px;margin-bottom:21px}
+.entry{padding:0 0 23px}.entry:last-child{padding:0}
+.entry-title{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:4px}
+.entry strong{font-weight:550;color:var(--heading)}
+.entry-title span{font-size:13px;color:var(--muted);flex:none}
+.entry p,.entry ul{font-size:15px;color:var(--muted);margin:0}
+.entry ul{padding-left:20px;margin:9px 0}
+.article{max-width:690px;margin:auto}
+.article .back{display:inline-block;margin:0 0 25px;font-size:14px}
+.article h1{font-size:clamp(33px,5vw,47px);margin-bottom:18px}
+.article .lede{margin-bottom:25px}
+.project-art{display:block;width:100%;aspect-ratio:2.25;background:var(--soft)}
+.article .project-art{border:1px solid var(--line)}
+.caption{font-size:13px;color:var(--muted);margin:9px 0 30px}
+.article article{font-family:var(--serif);font-size:20px;line-height:1.85}
+.article article h2{font-size:28px;margin:32px 0 13px}
+.article article p{margin-bottom:18px}
+.article article .note{border-left:1px solid #68756d;padding:8px 15px;font-family:var(--sans);font-size:14px;color:var(--muted)}
+.photo-slot{min-height:170px;border:1px dashed #545b57;display:grid;place-items:center;color:var(--muted);font:14px var(--sans);margin-top:30px}
+.contact-panel{max-width:640px;border-top:1px solid var(--line);padding-top:25px}
+.contact-panel dl{display:grid;grid-template-columns:115px 1fr;gap:15px;margin:0}
+.contact-panel dt{color:var(--heading);font-weight:500}
+.contact-panel dd{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+.draft{font-size:13px;color:var(--muted);border-left:1px solid #68756d;padding-left:13px;margin:0 0 28px}
+@media(max-width:620px){
+  .wrap{padding:0 23px}header .wrap{gap:15px;flex-wrap:wrap;padding-top:13px;min-height:unset}nav{gap:20px}nav a{padding:8px 0 11px}
+  .page{padding:42px 0 54px}.hero{grid-template-columns:minmax(0,1fr) 92px;gap:18px;padding-bottom:26px}.profile{height:113px;margin-top:6px}.profile .photo-mark{font-size:24px}.profile p{font-size:10px}
+  .hero h1{font-size:37px}.role{font-size:14px;margin-bottom:20px}.hero-copy>p:not(.role){font-size:15px}
+  .card-body{display:flex;flex-direction:column;gap:6px}.card-body .meta{text-align:left;order:-1;padding-top:0}.card-body h3{font-size:22px}
+  .cv-grid{display:block}.cv-aside{position:static;display:flex;flex-wrap:wrap;gap:10px 16px;padding:0 0 23px;border:0}.cv-header{display:block}.cv-header .button{margin-bottom:20px}.entry-title{display:block}.entry-title span{display:block}
+  .section-heading h2{font-size:26px}.article article{font-size:18px}
+}
+@media(max-width:390px){.hero{grid-template-columns:1fr}.profile{display:none}.brand{font-size:20px}nav{gap:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  :root{color-scheme:light;--bg:white;--ink:#161616;--heading:#111;--muted:#444;--line:#ccc}
+  header,footer,.cv-aside,.button,.draft{display:none!important}.page{display:none!important}.page#cv{display:block!important;padding:0}.wrap{max-width:none;padding:0}.cv-grid{display:block}.cv-section{break-inside:avoid}body{font-size:12px}
+}
+</style>
 </head>
 <body>
-    <h1>Welcome to my website</h1>
-    <p>This is my personal blog.</p>
+<header><div class="wrap"><a class="brand" href="#home">Your Name</a><nav aria-label="Main navigation"><a href="#home" data-nav="home">Home</a><a href="#cv" data-nav="cv">CV</a><a href="#projects" data-nav="projects">Projects</a><a href="#contact" data-nav="contact">Contact</a></nav></div></header>
+<main class="wrap">
+<section class="page active" id="home">
+<div class="hero"><div class="hero-copy"><h1>Your Name</h1><p class="role">Physics undergraduate at POSTECH</p><p>I'm interested in the mathematical principles behind complex physical systems, from nonequilibrium statistical physics to quantum information.</p><p>This is a place to document my academic journey, share the projects I work on, and reflect on what I learn along the way.</p><div class="action-row"><a class="button" href="#cv">View my CV</a><a href="#projects">Explore my projects</a></div></div><div class="profile" role="img" aria-label="Placeholder for your profile photograph"><div class="photo-mark">YN</div><p>Profile photo</p></div></div>
+<div class="section"><h2>Research interests</h2><div class="interests"><span class="interest">Nonequilibrium statistical physics</span><span class="interest">Quantum information</span><span class="interest">Complex systems</span><span class="interest">Mathematics</span></div></div>
+<div class="section"><div class="section-heading"><h2>Selected projects</h2><a href="#projects">All projects</a></div><div class="projects" id="home-cards"></div></div>
+</section>
+<section class="page" id="cv"><div class="cv-header"><div class="page-intro"><h1>Curriculum vitae</h1><p>Education, research experience, honors, and academic activities.</p></div><button class="button secondary" type="button" onclick="window.print()">Print / Save as PDF</button></div><p class="draft">Sample CV — review official titles, dates, and details before publishing.</p>
+<div class="cv-grid"><aside class="cv-aside" aria-label="CV sections"><a href="#cv/education">Education</a><a href="#cv/research">Research experience</a><a href="#cv/honors">Honors & awards</a><a href="#cv/activities">Leadership & activities</a><a href="#cv/skills">Skills</a></aside><div>
+<section class="cv-section" id="education"><h2>Education</h2><div class="entry"><div class="entry-title"><strong>POSTECH</strong><span>Undergraduate</span></div><p>Department of Physics</p><p>Mathematics coursework: differential equations, probability & statistics, topology and differential geometry.</p></div></section>
+<section class="cv-section" id="research"><h2>Research experience</h2><div class="entry"><div class="entry-title"><strong>Stochastic resetting and nonequilibrium steady states</strong><span>2025–2026</span></div><p>Theoretical and computational research in nonequilibrium statistical physics.</p><ul><li>Exploring time-dependent resetting protocols to design target stationary distributions.</li><li>Analytical calculations and Python-based stochastic simulations.</li></ul></div><div class="entry"><strong>Presentations and manuscripts</strong><p>Add verified presentation titles, author lists and publication links here.</p></div></section>
+<section class="cv-section" id="honors"><h2>Honors & awards</h2><div class="entry"><div class="entry-title"><strong>UGRP Excellence Award</strong></div><p>Undergraduate research project award.</p></div><div class="entry"><strong>Jigok Scholarship</strong></div><div class="entry"><strong>National Science & Engineering Scholarship</strong></div></section>
+<section class="cv-section" id="activities"><h2>Leadership & activities</h2><div class="entry"><div class="entry-title"><strong>PQR — Quantum Information Student Club</strong><span>2026</span></div><p>President in the second semester; journal club and student outreach activities.</p></div></section>
+<section class="cv-section" id="skills"><h2>Technical skills</h2><div class="entry"><strong>Computational tools</strong><p>Python, numerical simulation, data analysis, LaTeX.</p></div></section>
+</div></div></section>
+<section class="page" id="projects"><div class="page-intro"><h1>Projects</h1><p class="lede">A collection of research projects, experiments and experiences. Each essay explores the question behind the work, the process, and what there is still to learn.</p></div><div class="projects" id="all-cards"></div></section>
+<section class="page article" id="resetting"><a class="back" href="#projects">‹ All projects</a><p class="eyebrow">Physics · Research</p><h1>Designing nonequilibrium steady states</h1><p class="lede">What if, instead of applying a force, we could shape the stationary distribution of a diffusing particle by controlling when it resets?</p><canvas class="project-art" data-art="resetting" role="img" aria-label="Illustrative Brownian trajectories with stochastic resets"></canvas><p class="caption">Illustration of stochastic resetting; not experimental or research data.</p><article><p class="note">Sample essay outline. Replace this draft with your own narrative, figures, and verified results.</p><h2>The question</h2><p>A particle undergoing diffusion spreads with time. Returning it to a reference point at random times can produce a stationary distribution, even though the underlying process is out of equilibrium.</p><h2>The approach</h2><p>Instead of considering only a constant resetting rate, the project explores how changing the rate as a function of time since the last reset affects the resulting distribution. Analytical renewal methods and numerical simulations can be used to connect the resetting protocol to the stationary state.</p><h2>What I learned</h2><p>Add your account of a surprising result, a difficulty with the theory or simulation, and the questions that emerged during the research.</p><div class="photo-slot">Add a research figure or presentation photo here</div></article></section>
+<section class="page article" id="quantum"><a class="back" href="#projects">‹ All projects</a><p class="eyebrow">Quantum information · Community</p><h1>Building a quantum information community</h1><p class="lede">Exploring quantum science through student-led journal clubs and collaborative learning.</p><canvas class="project-art" data-art="quantum" role="img" aria-label="Illustrative quantum circuit"></canvas><p class="caption">Illustrative quantum circuit, not a circuit from a particular experiment.</p><article><p class="note">Sample essay outline — add your personal experiences and photographs.</p><h2>The idea</h2><p>Quantum information draws on physics, mathematics and computer science. A student community offers a way to bring those perspectives together and learn beyond the classroom.</p><h2>Learning together</h2><p>The PQR journal club creates opportunities to read papers, give presentations and discuss topics such as quantum error correction.</p><h2>Reflection</h2><p>Add your experience of organizing meetings, explaining difficult ideas, and building a community with other students.</p><div class="photo-slot">Add a journal club or team photo here</div></article></section>
+<section class="page article" id="campus"><a class="back" href="#projects">‹ All projects</a><p class="eyebrow">AI · Design exploration</p><h1>Designing a smarter campus</h1><p class="lede">Exploring how AI can address everyday problems in a university community.</p><canvas class="project-art" data-art="campus" role="img" aria-label="Illustrative campus network map"></canvas><p class="caption">Conceptual network sketch of campus services.</p><article><p class="note">Sample essay outline — add your project process and outcomes.</p><h2>Starting with everyday problems</h2><p>Long dining queues and lost belongings are common campus frustrations. These small experiences offer a starting point for designing more accessible systems.</p><h2>Exploring solutions</h2><p>Potential directions include demand forecasting for dining services and photo-based matching for lost items. Important considerations include privacy, accessibility and how the technology fits into existing operations.</p><h2>Next steps</h2><p>Add sketches, team discussions, feedback, and your reflections on turning an idea into something practical.</p><div class="photo-slot">Add a prototype, sketch or project photo here</div></article></section>
+<section class="page" id="contact"><div class="page-intro"><h1>Contact</h1><p class="lede">For academic discussion, collaboration, or questions about my projects.</p></div><div class="contact-panel"><dl><dt>Email</dt><dd>Add your preferred academic email</dd><dt>GitHub</dt><dd>Add your GitHub profile link</dd><dt>Affiliation</dt><dd>Department of Physics, POSTECH</dd></dl></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Your Name</span><a href="#home">Home</a></div></footer>
+<script>
+const data=[
+{id:"resetting",category:"Physics · Research",title:"Designing nonequilibrium steady states",desc:"Using stochastic resetting to shape the stationary distributions of diffusing particles."},
+{id:"quantum",category:"Quantum information · Community",title:"Building a quantum information community",desc:"Learning quantum science through a student-led journal club, discussion and collaboration."},
+{id:"campus",category:"AI · Design exploration",title:"Designing a smarter campus",desc:"Exploring AI-driven approaches to everyday university problems."}];
+function cards(target){document.getElementById(target).innerHTML=data.map((p)=>'<a class="project-card" href="#'+p.id+'"><div class="card-body"><div class="meta">'+p.category+'</div><h3>'+p.title+'</h3><p>'+p.desc+'</p><span class="read">Read project essay</span></div></a>').join("")}
+cards("home-cards");cards("all-cards");
+function draw(c){if(!c.clientWidth)return;const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d*w/320,d*h/178);const W=320,H=178;
+const grad=x.createLinearGradient(0,0,W,H);grad.addColorStop(0,"#242b2b");grad.addColorStop(1,"#2e3433");x.fillStyle=grad;x.fillRect(0,0,W,H);x.lineCap="round";x.lineJoin="round";
+const line=(a,b,color="#91b0c9",width=1)=>{x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.strokeStyle=color;x.lineWidth=width;x.stroke()};
+const circle=(a,b,r,color)=>{x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.fillStyle=color;x.fill()};
+if(c.dataset.art==="resetting"){for(let i=26;i<310;i+=27)line([i,16],[i,162],"#3d4545",.75);for(let i=24;i<160;i+=24)line([14,i],[306,i],"#3d4545",.75);line([14,91],[306,91],"#6b7775",1.1);let seed=332;let rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};["#adcac2","#779f9b","#be9985"].forEach((color,j)=>{let y=91;x.beginPath();x.moveTo(15,y);for(let i=16;i<306;i+=1.5){if((i+8*j)%79<1.5){x.lineTo(i,y);x.lineTo(i,91);y=91}y+=(rnd()-.5)*11;y=Math.min(158,Math.max(20,y));x.lineTo(i,y)}x.strokeStyle=color;x.globalAlpha=.84;x.lineWidth=1.55;x.stroke();x.globalAlpha=1});}
+else if(c.dataset.art==="quantum"){let ys=[39,89,139];ys.forEach((y,i)=>{line([30,y],[293,y],"#698580",1.5);x.font="11px system-ui";x.fillStyle="#b4c3bd";x.fillText("q"+i,12,y+4)});const gate=(q,pos,label)=>{let y=ys[q];x.fillStyle="#2b3332";x.strokeStyle="#8baca6";x.lineWidth=1.25;x.beginPath();x.roundRect(pos-12,y-12,24,24,3);x.fill();x.stroke();x.fillStyle="#c4d6ce";x.font="bold 13px system-ui";x.textAlign="center";x.fillText(label,pos,y+4);x.textAlign="start"};gate(0,73,"H");gate(1,73,"X");gate(2,73,"H");[[0,1,134],[1,2,192],[0,2,249]].forEach(([a,b,p])=>{line([p,ys[a]],[p,ys[b]],"#a1bdb2",1.7);circle(p,ys[a],4.5,"#c4d6ce");x.beginPath();x.arc(p,ys[b],9,0,Math.PI*2);x.fillStyle="#252c2b";x.fill();x.strokeStyle="#a1bdb2";x.stroke();line([p-5,ys[b]],[p+5,ys[b]],"#a1bdb2",1.5);line([p,ys[b]-5],[p,ys[b]+5],"#a1bdb2",1.5)});}
+else{const nodes=[[49,50],[128,34],[211,44],[275,84],[198,137],[103,133],[53,105],[150,87]];[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]].forEach(([a,b])=>line(nodes[a],nodes[b],"#778f86",1.3));nodes.forEach(([a,b],i)=>{circle(a,b,i===7?18:13,i===7?"#b3c9ba":"#2a3230");x.strokeStyle="#a1b8ab";x.lineWidth=1.3;x.stroke();circle(a,b,3.5,i===7?"#26362b":"#a1b8ab")});}
+}
+function render(){const raw=location.hash.slice(1)||"home";let [id,section]=raw.split("/");if(!document.getElementById(id)?.classList.contains("page"))id="home";document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));let nav=data.some(p=>p.id===id)?"projects":id;document.querySelectorAll("[data-nav]").forEach(a=>{let yes=a.dataset.nav===nav;a.classList.toggle("active",yes);if(yes)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});document.title=(id==="home"?"Home":id==="cv"?"CV":id==="projects"?"Projects":data.find(p=>p.id===id)?.title||"Contact")+" · Your Name";requestAnimationFrame(()=>{document.querySelectorAll("canvas").forEach(draw);if(section&&id==="cv")document.getElementById(section)?.scrollIntoView();else window.scrollTo(0,0)})}
+window.addEventListener("hashchange",render);window.addEventListener("resize",()=>document.querySelectorAll("canvas").forEach(draw));render();
+</script>
 </body>
 </html>
