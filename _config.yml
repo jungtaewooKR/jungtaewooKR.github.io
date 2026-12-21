@@ -1,0 +1,21 @@
+# Edit these values to personalize your site.
+title: "Your Name"
+description: "Personal website of a physics undergraduate at POSTECH."
+role: "Physics undergraduate at POSTECH"
+initials: "YN"
+profile_image: "" # e.g. /assets/images/profile.jpg
+research_interests:
+  - Nonequilibrium statistical physics
+  - Quantum information
+  - Complex systems
+  - Mathematics
+
+lang: en
+baseurl: ""
+timezone: Asia/Seoul
+markdown: kramdown
+kramdown:
+  input: Kramdown
+permalink: /:categories/:title/
+exclude:
+  - README.md
