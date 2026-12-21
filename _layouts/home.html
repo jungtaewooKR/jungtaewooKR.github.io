@@ -1,0 +1,34 @@
+---
+layout: default
+---
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>{{ site.title | escape }}</h1>
+      <p class="role">{{ site.role | escape }}</p>
+      {% capture biography %}{% include bio.md %}{% endcapture %}
+      {{ biography | markdownify }}
+      <div class="action-row">
+        <a class="button" href="{{ '/cv/' | relative_url }}">View my CV</a>
+        <a href="{{ '/projects/' | relative_url }}">Explore my projects</a>
+      </div>
+    </div>
+    {% if site.profile_image and site.profile_image != '' %}
+      <div class="profile"><img src="{{ site.profile_image | relative_url }}" alt="{{ site.title | escape }}"></div>
+    {% else %}
+      <div class="profile" role="img" aria-label="Profile photo placeholder"><div class="photo-mark">{{ site.initials | escape }}</div><p>Profile photo</p></div>
+    {% endif %}
+  </div>
+  <div class="section">
+    <h2>Research interests</h2>
+    <div class="interests">{% for interest in site.research_interests %}<span class="interest">{{ interest | escape }}</span>{% endfor %}</div>
+  </div>
+  <div class="section">
+    <div class="section-heading"><h2>Selected projects</h2><a href="{{ '/projects/' | relative_url }}">All projects</a></div>
+    {% include post-list.html posts=site.categories.projects max=3 %}
+  </div>
+  <div class="section">
+    <div class="section-heading"><h2>Musings</h2><a href="{{ '/musings/' | relative_url }}">All musings</a></div>
+    {% include post-list.html posts=site.categories.musings max=3 %}
+  </div>
+</section>

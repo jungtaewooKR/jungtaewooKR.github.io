@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<section class="page active" id="cv">
+  <div class="cv-header"><div class="page-intro"><h1>{{ page.title | escape }}</h1><p>{{ page.description | escape }}</p></div><button class="button" type="button" onclick="window.print()">Print / Save as PDF</button></div>
+  {% if page.example %}<p class="draft">Sample CV — review official titles, dates, and details before publishing.</p>{% endif %}
+  <div class="cv-grid">
+    <aside class="cv-aside" aria-label="CV sections">
+      <a href="#education">Education</a>
+      <a href="#research">Research experience</a>
+      <a href="#honors">Honors &amp; awards</a>
+      <a href="#activities">Leadership &amp; activities</a>
+      <a href="#skills">Skills</a>
+    </aside>
+    <div class="cv-markdown markdown">{{ content }}</div>
+  </div>
+</section>

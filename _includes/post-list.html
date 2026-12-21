@@ -1,0 +1,17 @@
+<div class="projects essay-list">
+{% assign entries = include.posts %}
+{% if entries and entries.size > 0 %}
+  {% if include.max %}{% assign entries = entries | slice: 0, include.max %}{% endif %}
+  {% for post in entries %}
+  <a class="project-card" href="{{ post.url | relative_url }}">
+    <div class="card-body">
+      <h3>{{ post.title | escape }}</h3>
+      <div class="meta">{% if post.example %}{{ post.topic | default: 'Sample draft' | escape }}{% elsif post.topic %}{{ post.topic | escape }}<br>{{ post.date | date: '%b %d, %Y' }}{% else %}{{ post.date | date: '%b %d, %Y' }}{% endif %}</div>
+      {% if post.description %}<p>{{ post.description | escape }}</p>{% else %}<p>{{ post.excerpt | strip_html | truncate: 150 | escape }}</p>{% endif %}
+    </div>
+  </a>
+  {% endfor %}
+{% else %}
+  <p class="meta">No posts yet.</p>
+{% endif %}
+</div>

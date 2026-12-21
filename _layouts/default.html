@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <title>{{ page.title | default: 'Home' | escape }} · {{ site.title | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  {% if page.math %}
+  <script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(','\\)'], ['$','$']] },
+    options: { renderActions: {
+      findScriptMath: [10, function(doc) {
+        for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+          const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], /mode=display/.test(node.type));
+          const text = document.createTextNode('');
+          node.parentNode.replaceChild(text, node);
+          math.start = {node: text, delim: '', n: 0};
+          math.end = {node: text, delim: '', n: 0};
+          doc.math.push(math);
+        }
+      }, '']
+    } }
+  };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  {% endif %}
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+  <nav aria-label="Main navigation">
+    {% assign current_nav = page.nav | default: page.categories.first %}
+    <a href="{{ '/' | relative_url }}"{% if current_nav == 'home' %} class="active" aria-current="page"{% endif %}>Home</a>
+    <a href="{{ '/cv/' | relative_url }}"{% if current_nav == 'cv' %} class="active" aria-current="page"{% endif %}>CV</a>
+    <a href="{{ '/projects/' | relative_url }}"{% if current_nav == 'projects' %} class="active" aria-current="page"{% endif %}>Projects</a>
+    <a href="{{ '/musings/' | relative_url }}"{% if current_nav == 'musings' %} class="active" aria-current="page"{% endif %}>Musings</a>
+    <a href="{{ '/contact/' | relative_url }}"{% if current_nav == 'contact' %} class="active" aria-current="page"{% endif %}>Contact</a>
+  </nav>
+</div></header>
+<main class="wrap">{{ content }}</main>
+<footer><div class="wrap"><span>© {{ site.time | date: '%Y' }} {{ site.title | escape }}</span><a href="{{ '/' | relative_url }}">Home</a></div></footer>
+{% if page.art %}<script src="{{ '/assets/art.js' | relative_url }}"></script>{% endif %}
+</body>
+</html>

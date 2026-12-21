@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{% assign group = page.categories.first %}
+<section class="page active article">
+  {% if group == 'projects' %}<a class="back" href="{{ '/projects/' | relative_url }}">‹ All projects</a>{% else %}<a class="back" href="{{ '/musings/' | relative_url }}">‹ All musings</a>{% endif %}
+  {% if page.topic %}<p class="eyebrow">{{ page.topic | escape }}</p>{% endif %}
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.description and group == 'projects' %}<p class="lede">{{ page.description | escape }}</p>{% endif %}
+  {% if page.example %}<p class="meta">Sample draft</p>{% else %}<p class="caption"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %d, %Y' }}</time></p>{% endif %}
+  {% if page.cover and page.cover != '' %}
+    <img class="post-cover" src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}">
+  {% elsif page.art %}
+    <canvas class="project-art" data-art="{{ page.art | escape }}" role="img" aria-label="{{ page.caption | escape }}"></canvas>
+  {% endif %}
+  {% if page.caption %}<p class="caption">{{ page.caption | escape }}</p>{% endif %}
+  <article>
+    {% if page.example %}<p class="note">Example text for preview. Replace it with your own account before publishing.</p>{% endif %}
+    {{ content }}
+  </article>
+</section>

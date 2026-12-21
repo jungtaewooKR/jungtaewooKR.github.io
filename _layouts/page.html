@@ -1,0 +1,7 @@
+---
+layout: default
+---
+<section class="page active" id="{{ page.nav }}">
+  <div class="page-intro"><h1>{{ page.title | escape }}</h1>{% if page.description %}<p class="lede">{{ page.description | escape }}</p>{% endif %}</div>
+  <div class="contact-panel markdown">{{ content }}</div>
+</section>
