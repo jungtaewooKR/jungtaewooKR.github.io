@@ -1,123 +1,139 @@
 (() => {
   'use strict';
   const canvas = document.getElementById('complexity-background');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas?.getContext('2d');
   if (!ctx) return;
-  const TAU = 2 * Math.PI;
-  function seeded(seed) {
-    return () => {
-      seed = (1664525 * seed + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
+  const types = {home:'Spiral Bloom',cv:'Fractal Tree',projects:'Pentagonal Dust',musings:'Flame',contact:'Coral'};
+  const section = url => url.pathname.split('/').find(k => Object.hasOwn(types,k)) || 'home';
+  const kind = section(location);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const cycle = 40000, duration = 1650, key = 'fractal-transition';
+  let previous;
+  try {
+    const data = JSON.parse(sessionStorage.getItem(key));
+    sessionStorage.removeItem(key);
+    if (data && data.to === location.pathname && Object.hasOwn(types,data.kind)
+        && data.kind !== kind && Date.now()-data.time < 12000) previous = data;
+  } catch {}
+  let elapsed = 0;
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href]');
+    if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+        link.target || link.hasAttribute('download') || reduced.matches) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || section(url) === kind) return;
+    try {
+      sessionStorage.setItem(key, JSON.stringify({kind, elapsed, to:url.pathname, time:Date.now()}));
+    } catch {}
+  });
+  function rng(seed) {
+    return () => (seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
   }
-  function derivative(p){
-    const [x,y,z]=p;
-    return [10*(y-x),x*(28-z)-y,x*y-(8/3)*z];
-  }
-  function advance(p,dt){
-    const add=(a,b,s)=>a.map((v,i)=>v+s*b[i]);
-    const k1=derivative(p),k2=derivative(add(p,k1,dt/2)),k3=derivative(add(p,k2,dt/2)),k4=derivative(add(p,k3,dt));
-    return p.map((v,i)=>v+dt*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6);
-  }
-  // Fourth-order Runge-Kutta integration of the canonical Lorenz system.
-  const points=[];
-  let p=[.1,0,0];
-  for(let i=0;i<12000;i++){
-    p=advance(p,.008);
-    if(i>=1200 )points.push([p[0],p[2]]);
-  }
-
-  function project(w,h){
-    const angle=-.14, c=Math.cos(angle), s=Math.sin(angle);
-    const width=Math.min(w*1.05,h*1.78);
-    const height=Math.min(h*.99,width*(w<h?1.18:.87));
-    return points.map(([x,z])=>{
-      const u=x*width/40, v=(25-z)*height/49;
-      return {x:w*.5+u*c-v*s,y:h*.51+u*s+v*c};
-    });
-  }
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let scene, timer, last=0, phase=0;
-  function particles(w,h){
-    const random=seeded(971);
-    const count=Math.min(4600,Math.max(1800,Math.round(w*h/285)));
-    const spread=Math.min(w,h)*.023;
-    return Array.from({length:count},()=>{
-      const jitter=spread*random()**3;
-      return {
-        index:random()*points.length,
-        dx:(random()-.5)*jitter,dy:(random()-.5)*jitter,
-        radius:.48+.77*random()**3,
-        alpha:.24+.64*random()
-      };
-    });
-  }
-  // Cache the faint, continuous trajectory underneath the moving dust.
-  function traceOrbit(orbit,d){
-    const layer=document.createElement('canvas');
-    layer.width=canvas.width;
-    layer.height=canvas.height;
-    const g=layer.getContext('2d');
-    g.scale(d,d);
-    g.lineWidth=.85;
-    g.lineJoin='round';
-    g.strokeStyle='rgba(117,194,183,.27)';
-    for(let i=0;i<orbit.length-1;i+=150){
-      g.beginPath();
-      g.moveTo(orbit[i].x,orbit[i].y);
-      for(let j=i+1;j<=i+150 && j<orbit.length;j++){
-        g.lineTo(orbit[j].x,orbit[j].y);
+  // Studio's Structure = 50. Variation = 50 * (1 + b).
+  function variation(ms) {return -Math.cos(2*Math.PI*ms/cycle)}
+  function sample(type,b,n) {
+    const random=rng(421), xy=new Float32Array(n*2);
+    let x=.1,y=.1,left=Infinity,right=-Infinity,low=Infinity,high=-Infinity;
+    for(let i=-70;i<n;i++){
+      const u=x,v=y,r=random(),side=r<.5?-1:1;
+      let angle,scale,tx=0,ty=0;
+      switch(type){
+        case 'home': {
+          const t=Math.floor(random()*5)*2*Math.PI/5;
+          if(r<.78){angle=.27+.19*b;scale=.895}
+          else {angle=t;scale=.33+.11*b;tx=.92*Math.cos(t);ty=.92*Math.sin(t)}
+          break;
+        }
+        case 'cv':
+          if(r<.2){x=.07*u;y=.54*v}
+          else {angle=(r<.6?-1:1)*.51+.18*b;scale=.64+.045*b;ty=.82}
+          break;
+        case 'contact':
+          if(r<.11){x=.22*u;y=.38*v-.3}
+          else {angle=side*.38;scale=.69+.08*b;tx=.19*side;ty=.54}
+          break;
+        case 'projects': {
+          const t=Math.floor(r*5)*2*Math.PI/5+Math.PI/2;
+          angle=.28*b;scale=.382;tx=.618*Math.cos(t);ty=.618*Math.sin(t);
+          break;
+        }
+        case 'musings': {
+          const z=Math.sqrt(Math.hypot(u,v)+.001);
+          const t=Math.atan2(v,u)/2+Math.floor(random()*2)*Math.PI+z*.25*b;
+          if(r<.22){const h=1/(.3+u*u+v*v);x=.66*u*h-.4;y=.66*v*h-.2}
+          else {x=.71*z*Math.cos(t)+.33;y=.71*z*Math.sin(t)+.15}
+          break;
+        }
       }
-      g.stroke();
+      if(angle!==undefined){
+        const c=scale*Math.cos(angle),s=scale*Math.sin(angle);
+        x=c*u-s*v+tx;y=s*u+c*v+ty;
+      }
+      if(i<0)continue;
+      random(); // Preserve the Studio brightness draw.
+      xy[2*i]=x;xy[2*i+1]=y;
+      left=Math.min(left,x);right=Math.max(right,x);
+      low=Math.min(low,y);high=Math.max(high,y);
     }
-    return layer;
-  }
-  // Interpolate along the orbit. Fade at both ends to conceal the loop.
-  function render(){
-    const {w,h,orbit,dust}=scene;
-    ctx.clearRect(0,0,w,h);
-    ctx.globalAlpha=1;
-    ctx.drawImage(scene.trace,0,0,w,h);
-    ctx.fillStyle='#a3d1c9';
-    const n=orbit.length-1;
-    for(const dot of dust){
-      const t=(dot.index+phase)%n, i=Math.floor(t), f=t-i;
-      const a=orbit[i], b=orbit[i+1];
-      const x=a.x+(b.x-a.x)*f+dot.dx;
-      const y=a.y+(b.y-a.y)*f+dot.dy;
-      ctx.globalAlpha=dot.alpha*Math.min(1,t/40,(n-t)/40);
-      ctx.beginPath();
-      ctx.arc(x,y,dot.radius,0,TAU);
-      ctx.fill();
+    const span=Math.max(right-left,high-low);
+    for(let i=0;i<xy.length;i+=2){
+      xy[i]=(xy[i]-(right+left)/2)/span;
+      xy[i+1]=((low+high)/2-xy[i+1])/span;
     }
+    return xy;
   }
-  function tick(){
-    const now=performance.now();
-    phase=(phase+Math.min(150,now-last)*.00024)% (points.length-1);
-    last=now;
-    render();
-  }
-  function sync(){
-    clearInterval(timer);
-    if(scene && !document.hidden && !reduced.matches){
-      last=performance.now();
-      timer=setInterval(tick,80);
-    }
-  }
+  let w,h,n,d,spread,source,frame,last;
   function resize(){
-    const w=canvas.clientWidth,h=canvas.clientHeight;
-    if(!w||!h)return;
-    const d=Math.min(window.devicePixelRatio||1,2);
-    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
-    ctx.setTransform(d,0,0,d,0,0);
-    const orbit=project(w,h);
-    scene={w,h,orbit,trace:traceOrbit(orbit,d),dust:particles(w,h)};
-    render();
-    sync();
+    d=Math.min(devicePixelRatio||1,1.5);
+    w=canvas.width=Math.round(canvas.clientWidth*d);
+    h=canvas.height=Math.round(canvas.clientHeight*d);
+    n=Math.min(31000,Math.max(9000,Math.round(w*h/(43*d*d))));
+    const random=rng(888);
+    spread=Float32Array.from({length:n*2},()=>random()-.5);
+    source=previous && !reduced.matches && elapsed<duration ?
+      sample(previous.kind,variation(previous.elapsed),n):null;
+    paint();
   }
-  window.addEventListener('resize',resize,{passive:true});
-  document.addEventListener('visibilitychange',sync);
-  reduced.addEventListener('change',sync);
-  resize();
+  function ease(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+  function paint(){
+    const b=reduced.matches?0:variation(elapsed);
+    const target=sample(kind,b,n);
+    canvas.dataset.fractal=types[kind];
+    canvas.dataset.variation=(50+50*b).toFixed(2);
+    if(elapsed>=duration || reduced.matches)source=null;
+    canvas.dataset.transition=source?'scatter':'settled';
+    const span=Math.min(w*1.1,h*1.37),size=1.06*d;
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle='rgba(148,218,205,.55)';
+    for(let i=0;i<n*2;i+=2){
+      let x=target[i]*span,y=target[i+1]*span;
+      if(source){
+        const t=(elapsed/duration-.12*(i%41)/40)/.88;
+        const out=ease(t/.48),into=ease((t-.4)/.6);
+        x=(source[i]*span*(1-out)+spread[i]*w*out)*(1-into)+x*into;
+        y=(source[i+1]*span*(1-out)+spread[i+1]*h*out)*(1-into)+y*into;
+      }
+      ctx.fillRect(w/2+x,h/2+y,size,size);
+    }
+  }
+  function tick(now){
+    if(now-last>=(source?30:48)){
+      elapsed+=Math.min(100,now-last);
+      last=now;
+      paint();
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function start(){
+    cancelAnimationFrame(frame);
+    if(document.hidden)return;
+    last=performance.now();
+    resize();
+    if(!reduced.matches)frame=requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize',resize);
+  window.addEventListener('pageshow',start);
+  document.addEventListener('visibilitychange',start);
+  reduced.addEventListener('change',start);
+  start();
 })();
