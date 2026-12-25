@@ -40,6 +40,23 @@
   </nav>
 </div></header>
 <main class="wrap">{{ content }}</main>
+<script>
+(() => {
+  const page = document.querySelector('main .page');
+  const first = page?.querySelector('.hero-copy .role + *, .cv-grid, .projects, .essay-list, .contact-panel, article');
+  if (!first) return;
+  function alignReadingArea() {
+    const top = first.getBoundingClientRect().top - page.getBoundingClientRect().top;
+    page.style.setProperty('--reading-start', Math.max(0, top - 16) + 'px');
+  }
+  alignReadingArea();
+  const observer = new ResizeObserver(alignReadingArea);
+  observer.observe(page);
+  for (const child of page.children) observer.observe(child);
+  document.fonts.ready.then(alignReadingArea);
+  window.addEventListener('resize', alignReadingArea);
+})();
+</script>
 <footer><div class="wrap"><span>© {{ site.time | date: '%Y' }} {{ site.title | escape }}</span><a href="{{ '/' | relative_url }}">Home</a></div></footer>
 {% if page.art %}<script src="{{ '/assets/art.js' | relative_url }}"></script>{% endif %}
 <canvas id="complexity-background" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1"></canvas>
