@@ -1,7 +1,7 @@
  
 :root{
-  color-scheme:dark;--bg:#191b1d;--ink:#e4e2dc;--muted:#a3a6a5;--heading:#f2efe7;
-  --accent:#b6c7b9;--line:#353938;--soft:#222627;
+  color-scheme:dark;--bg:#000000;--ink:#e4e2dc;--muted:#a3a6a5;--heading:#f2efe7;
+  --accent:#b6c7b9;--line:#242929;--soft:#111515;
   --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
@@ -125,3 +125,16 @@ footer a{color:var(--muted)}
 .contact-panel p{margin-bottom:18px}
 .post-cover{display:block;max-width:100%;height:auto;margin:0 auto}
 @media print{.cv-markdown h2{break-after:avoid}.cv-markdown h3{break-after:avoid}}
+
+/* A quiet, scientific backdrop; never interferes with page interactions. */
+body{isolation:isolate}
+#complexity-background{
+  position:fixed;inset:0;width:100%;height:100%;z-index:-1;
+  display:block;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 12%,#0002 32%,#0001 50%,#0002 68%,#000 88%,#000 100%);
+  mask-image:linear-gradient(to right,#000 0%,#000 12%,#0002 32%,#0001 50%,#0002 68%,#000 88%,#000 100%);
+}
+@media(max-width:700px){
+  #complexity-background{opacity:.65;mask-image:linear-gradient(90deg,#0009,#0002 24%,#0002 76%,#0009);-webkit-mask-image:linear-gradient(90deg,#0009,#0002 24%,#0002 76%,#0009)}
+}
+@media print{#complexity-background{display:none!important}}

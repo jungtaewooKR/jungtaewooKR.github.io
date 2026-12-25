@@ -28,6 +28,7 @@
   {% endif %}
 </head>
 <body>
+<canvas id="complexity-background" aria-hidden="true"></canvas>
 <header><div class="wrap">
   <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
   <nav aria-label="Main navigation">
@@ -42,5 +43,6 @@
 <main class="wrap">{{ content }}</main>
 <footer><div class="wrap"><span>© {{ site.time | date: '%Y' }} {{ site.title | escape }}</span><a href="{{ '/' | relative_url }}">Home</a></div></footer>
 {% if page.art %}<script src="{{ '/assets/art.js' | relative_url }}"></script>{% endif %}
+<script defer src="{{ '/assets/complexity-background.js' | relative_url }}"></script>
 </body>
 </html>
