@@ -41,7 +41,7 @@
   let scene, timer, last=0, phase=0;
   function particles(w,h){
     const random=seeded(971);
-    const count=Math.min(6800,Math.max(1800,Math.round(w*h/190)));
+    const count=Math.min(4600,Math.max(1800,Math.round(w*h/285)));
     const spread=Math.min(w,h)*.023;
     return Array.from({length:count},()=>{
       const jitter=spread*random()**3;
@@ -53,10 +53,32 @@
       };
     });
   }
+  // Cache the faint, continuous trajectory underneath the moving dust.
+  function traceOrbit(orbit,d){
+    const layer=document.createElement('canvas');
+    layer.width=canvas.width;
+    layer.height=canvas.height;
+    const g=layer.getContext('2d');
+    g.scale(d,d);
+    g.lineWidth=.85;
+    g.lineJoin='round';
+    g.strokeStyle='rgba(117,194,183,.27)';
+    for(let i=0;i<orbit.length-1;i+=150){
+      g.beginPath();
+      g.moveTo(orbit[i].x,orbit[i].y);
+      for(let j=i+1;j<=i+150 && j<orbit.length;j++){
+        g.lineTo(orbit[j].x,orbit[j].y);
+      }
+      g.stroke();
+    }
+    return layer;
+  }
   // Interpolate along the orbit. Fade at both ends to conceal the loop.
   function render(){
     const {w,h,orbit,dust}=scene;
     ctx.clearRect(0,0,w,h);
+    ctx.globalAlpha=1;
+    ctx.drawImage(scene.trace,0,0,w,h);
     ctx.fillStyle='#a3d1c9';
     const n=orbit.length-1;
     for(const dot of dust){
@@ -89,7 +111,8 @@
     const d=Math.min(window.devicePixelRatio||1,2);
     canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
     ctx.setTransform(d,0,0,d,0,0);
-    scene={w,h,orbit:project(w,h),dust:particles(w,h)};
+    const orbit=project(w,h);
+    scene={w,h,orbit,trace:traceOrbit(orbit,d),dust:particles(w,h)};
     render();
     sync();
   }
