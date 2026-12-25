@@ -102,9 +102,9 @@
     canvas.dataset.variation=(50+50*b).toFixed(2);
     if(elapsed>=duration || reduced.matches)source=null;
     canvas.dataset.transition=source?'scatter':'settled';
-    const span=Math.min(w*1.1,h*1.37),size=1.06*d;
+    const span=Math.min(w*1.1,h*1.37),size=(canvas.clientWidth<=700?1.42:1.62)*d;
     ctx.clearRect(0,0,w,h);
-    ctx.fillStyle='rgba(148,218,205,.55)';
+    ctx.fillStyle='rgba(162,231,217,.78)';
     for(let i=0;i<n*2;i+=2){
       let x=target[i]*span,y=target[i+1]*span;
       if(source){
