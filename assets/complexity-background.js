@@ -6,6 +6,7 @@
   const types = {home:'Spiral Bloom',cv:'Fractal Tree',projects:'Pentagonal Dust',musings:'Flame',contact:'Coral'};
   const section = url => url.pathname.split('/').find(k => Object.hasOwn(types,k)) || 'home';
   const kind = section(location);
+  const article = !!document.querySelector('main .page.article');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const cycle = 40000, duration = 1650, key = 'fractal-transition';
   let previous;
@@ -13,7 +14,7 @@
     const data = JSON.parse(sessionStorage.getItem(key));
     sessionStorage.removeItem(key);
     if (data && data.to === location.pathname && Object.hasOwn(types,data.kind)
-        && data.kind !== kind && Date.now()-data.time < 12000) previous = data;
+        && (article || data.kind !== kind) && Date.now()-data.time < 12000) previous = data;
   } catch {}
   let elapsed = 0;
   document.addEventListener('click', e => {
@@ -21,7 +22,7 @@
     if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
         link.target || link.hasAttribute('download') || reduced.matches) return;
     const url = new URL(link.href);
-    if (url.origin !== location.origin || section(url) === kind) return;
+    if (article || url.origin !== location.origin || url.pathname === location.pathname) return;
     try {
       sessionStorage.setItem(key, JSON.stringify({kind, elapsed, to:url.pathname, time:Date.now()}));
     } catch {}
@@ -96,6 +97,27 @@
   }
   function ease(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
   function paint(){
+    if(article){
+      ctx.clearRect(0,0,w,h);
+      const t=elapsed/1250;
+      if(!source || reduced.matches || t>=1){
+        source=null;
+        canvas.dataset.transition='black';
+        return;
+      }
+      canvas.dataset.transition='scatter';
+      const span=Math.min(w*1.1,h*1.37),size=(canvas.clientWidth<=700?1.42:1.62)*d;
+      ctx.fillStyle='rgba(162,231,217,.78)';
+      ctx.globalAlpha=1-ease(t);
+      for(let i=0;i<n*2;i+=2){
+        const out=ease((t-.1*(i%41)/40)/.9);
+        const x=source[i]*span*(1-out)+spread[i]*w*out;
+        const y=source[i+1]*span*(1-out)+spread[i+1]*h*out;
+        ctx.fillRect(w/2+x,h/2+y,size,size);
+      }
+      ctx.globalAlpha=1;
+      return;
+    }
     const b=reduced.matches?0:variation(elapsed);
     const target=sample(kind,b,n);
     canvas.dataset.fractal=types[kind];
@@ -122,14 +144,14 @@
       last=now;
       paint();
     }
-    frame=requestAnimationFrame(tick);
+    if(!article || source)frame=requestAnimationFrame(tick);
   }
   function start(){
     cancelAnimationFrame(frame);
     if(document.hidden)return;
     last=performance.now();
     resize();
-    if(!reduced.matches)frame=requestAnimationFrame(tick);
+    if(!reduced.matches && (!article || source))frame=requestAnimationFrame(tick);
   }
   window.addEventListener('resize',resize);
   window.addEventListener('pageshow',start);

@@ -128,7 +128,7 @@ footer a{color:var(--muted)}
 
 main :is(p,li,h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 main :is(h1,h2,h3){text-wrap:balance}
-body:has(.article) #complexity-background{opacity:.20}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Full viewport illustration. Local shadows travel with the text. */
 body{isolation:isolate}
