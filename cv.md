@@ -3,51 +3,75 @@ layout: cv
 title: Curriculum vitae
 nav: cv
 permalink: /cv/
-description: "Education, research experience, honors, and academic activities."
-example: true
+description: "Jung Taewoo · Physics and Mathematics, POSTECH"
 ---
 
 ## Education {#education}
 
 ### POSTECH
 
-Department of Physics · Undergraduate
+**B.S. candidate in Physics**, double major in Mathematics  
+Expected graduation in February 2028
 
-Mathematics coursework: differential equations, probability & statistics, topology and differential geometry.
+GPA 3.9 / 4.3 · 104 of 130 credits earned
+
+## Research interests {#interests}
+
+Nonequilibrium statistical physics, stochastic processes, quantum many-body dynamics, nuclear and particle physics.
 
 ## Research experience {#research}
 
-### Stochastic resetting and nonequilibrium steady states
+### Undergraduate Researcher, TBio Lab
 
-2025–2026
+**Department of Physics, POSTECH** · March 2025 – June 2026  
+Principal investigator · Prof. Jae-Hyung Jeon
 
-Theoretical and computational research in nonequilibrium statistical physics.
+**Designing nonequilibrium steady states with time-dependent resetting**
 
-- Exploring time-dependent resetting protocols to design target stationary distributions.
-- Analytical calculations and Python-based stochastic simulations.
+- Identified a linear structure that allows backward recurrence time distributions to be superposed in time-dependent stochastic resetting.
+- Derived conditions on the resetting rate for stationary states to exist and used the Fokker–Planck equation to construct analytically tractable stationary distributions.
+- Tested theoretical predictions with Python simulations and applied the framework to swift equilibration protocols and ant search patterns.
+- Drafted a research manuscript and revised it with feedback from a graduate student mentor.
+- Presented progress regularly at lab meetings and gave an oral presentation at the 23rd Workshop for Statistical Physics in 2025.
 
-### Presentations and manuscripts
+## Project experience {#projects}
 
-Add verified presentation titles, author lists and publication links here.
+### Quantum Information Competition
+
+June – July 2026
+
+- Implemented first- and second-order Trotter decompositions in Python using Qiskit.
+- Mapped spin-chain circuits with *N* = 8 + 4*n* qubits onto IBM’s heavy-hex architecture, ran them on IBM quantum hardware, and analyzed observables and frequency spectra.
+
+### Undergraduate Group Research Program (UGRP)
+
+March – November 2025
+
+- Designed, prototyped, and refined a robotic gripper using Autodesk Fusion 360 and 3D printing.
+- Implemented a Python pick-and-place controller using forward and inverse kinematics.
 
 ## Honors & awards {#honors}
 
-### UGRP Excellence Award
+### National Scholarship for Excellence in Science and Engineering
 
-Undergraduate research project award.
+KOSAF · March 2024 – Present  
+Full-tuition scholarship
 
-### Jigok Scholarship
+### Excellence Award
 
-### National Science & Engineering Scholarship
+Undergraduate Group Research Program (UGRP), POSTECH · 2025
 
-## Leadership & activities {#activities}
+## Relevant coursework {#coursework}
 
-### PQR — Quantum Information Student Club
+### Physics
 
-2026 · President in the second semester; journal club and student outreach activities.
+Electromagnetism I–II, Quantum Mechanics I, Quantum Mechanics II (in progress), Thermal Physics, Introduction to Relativity, Statistical Mechanics (in progress).
 
-## Technical skills {#skills}
+### Mathematics
 
-### Computational tools
+Applied Linear Algebra, Probability and Statistics, Differential Equations, Modern Algebra (in progress), General Topology, Differential Manifolds.
 
-Python, numerical simulation, data analysis, LaTeX.
+## Skills {#skills}
+
+**Programming** · Python, Qiskit  
+**Design and prototyping** · Autodesk Fusion 360, 3D printing
