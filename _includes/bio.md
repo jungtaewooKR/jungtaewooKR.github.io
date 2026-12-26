@@ -1,3 +1,1 @@
-I'm interested in the mathematical principles behind complex physical systems, from nonequilibrium statistical physics to quantum information.
-
-This is a place to document my academic journey, share the projects I work on, and reflect on what I learn along the way.
+Hi. Welcome to my Personal website. I am an undergraduate student at POSTECH who is interested in statistical physics, Networks, neural system. My CV, projects i carried out and 'musings' which is short writings about my thoughts will be posted here.
