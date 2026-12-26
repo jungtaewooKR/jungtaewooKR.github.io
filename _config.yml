@@ -5,10 +5,9 @@ role: "Undergraduate double majoring in Physics and Mathematics at POSTECH"
 initials: "JT"
 profile_image: "" # e.g. /assets/images/profile.jpg
 research_interests:
-  - Nonequilibrium statistical physics
-  - Quantum information
+  - Nonequilibrium physics
   - Complex systems
-  - Mathematics
+  - Neural systems
 
 lang: en
 baseurl: ""
