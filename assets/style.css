@@ -42,7 +42,7 @@ p{margin:0 0 16px}
 .section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:8px}
 .section-heading>a{font-size:14px}
 .interests{margin:13px 0 0;color:var(--muted);font-size:15.5px;line-height:1.9}
-.interest:not(:last-child)::after{content:" · ";color:#696e6c;white-space:pre}
+.interest:not(:last-child)::after{content:" · ";color:var(--muted);white-space:pre}
 .projects{display:block}
 .project-card{display:block;text-decoration:none;color:var(--ink);padding:20px 0;border-bottom:1px solid var(--line)}
 .project-card:last-child{border-bottom:0}
@@ -136,7 +136,8 @@ body{isolation:isolate}
 body:has(.cv-markdown) #complexity-background{opacity:.55}
 @media screen{
   header,main,footer{text-shadow:0 0 2px #000,0 0 4px #000,0 0 7px #000,0 0 12px #000}
-  :root{--muted:#b8bdbb;--accent:#c1d9cf;--line:#ffffff24}
+  :root{--ink:#fff;--heading:#fff;--muted:#fff;--accent:#fff;--line:#ffffff24}
+  a{text-decoration-color:currentColor}
   /* One reading surface per page, with the animated margins left clear. */
   main .page{position:relative;z-index:0}
   main .page::before{
