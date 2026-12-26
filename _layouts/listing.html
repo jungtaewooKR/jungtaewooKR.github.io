@@ -2,7 +2,7 @@
 layout: default
 ---
 <section class="page active" id="{{ page.nav }}">
-  <div class="page-intro"><h1>{{ page.title | escape }}</h1><p class="lede">{{ page.description | escape }}</p></div>
+  <div class="page-intro"><h1>{{ page.title | escape }}</h1>{% if page.description %}<p class="lede">{{ page.description | escape }}</p>{% endif %}</div>
   {% assign entries = site.categories[page.nav] %}
   {% include post-list.html posts=entries %}
 </section>

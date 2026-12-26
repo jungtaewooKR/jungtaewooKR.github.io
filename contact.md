@@ -6,11 +6,7 @@ permalink: /contact/
 description: "For academic discussion, collaboration, or questions about my projects."
 ---
 
-**Email**  
-Add your preferred academic email
-
-**GitHub**  
-Add your GitHub profile link
+**Email:** [jungtaewoo@postech.ac.kr](mailto:jungtaewoo@postech.ac.kr)
 
 **Affiliation**  
 Department of Physics, POSTECH
