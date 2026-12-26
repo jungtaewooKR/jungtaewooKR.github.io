@@ -1,0 +1,2 @@
+{%- assign linked_project = site.categories.projects | where: "url", include.path | first -%}
+<a href="{{ linked_project.url | default: include.path | relative_url }}">{{ linked_project.title | default: "View project" | escape }}</a>
