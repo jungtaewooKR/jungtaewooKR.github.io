@@ -1,8 +1,8 @@
 # Edit these values to personalize your site.
-title: "Your Name"
-description: "Personal website of a physics undergraduate at POSTECH."
-role: "Physics undergraduate at POSTECH"
-initials: "YN"
+title: "Jung Taewoo"
+description: "Personal website of Jung Taewoo, an undergraduate double majoring in physics and mathematics at POSTECH."
+role: "Undergraduate double majoring in Physics and Mathematics at POSTECH"
+initials: "JT"
 profile_image: "" # e.g. /assets/images/profile.jpg
 research_interests:
   - Nonequilibrium statistical physics
