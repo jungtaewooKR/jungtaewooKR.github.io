@@ -17,7 +17,7 @@ GPA 3.9 / 4.3 · 104 of 130 credits earned
 
 ## Research interests {#interests}
 
-Nonequilibrium statistical physics, stochastic processes, quantum many-body dynamics, nuclear and particle physics.
+{{ site.research_interests | join: " · " | escape }}
 
 ## Research experience {#research}
 
